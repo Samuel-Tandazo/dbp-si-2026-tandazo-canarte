@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <title>Catálogo de productos</title>
-<link rel="stylesheet" href="estiloindex.css">
+    <link rel="stylesheet" href="estiloindex.css">
 </head>
 
 <body>
@@ -16,12 +16,19 @@
         <button type="submit">Agregar</button>
     </form>
     <form id="eliminar">
-         <input id="id" placeholder="id a elimnar">
+        <input id="id" placeholder="id a elimnar">
         <button type="submit"> eliminar </button>
     </form>
-    <form id="buscar"> 
-     <input id="idbuscar" placeholder="id a buscar">
-        <button type="submit"> buscar </button>
+    <form id="buscar">
+        <input id="idbuscar" placeholder="id a buscar">
+        <button type="submit"> buscar </button> </input>
+    </form>
+    <form id="editar">
+        <input id="edId" placeholder="id a editar" required>
+        <input id="edNombre" placeholder="Nuevo nombre">
+        <input id="edPrecio" type="number" placeholder="Nuevo precio">
+        <input id="edCategoria" placeholder="Nueva categoría">
+        <button type="submit">Editar</button>
     </form>
     <ul id="lista"></ul>
     <script src="app.js"></script>

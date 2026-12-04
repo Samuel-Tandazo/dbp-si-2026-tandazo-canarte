@@ -75,24 +75,26 @@ app.post('/productos', (req, res) => {
 //actuliZA
 app.put('/productos/:id', (req, res) => {
     const id = Number(req.params.id);
+    const { nombre, precio, categoria } = req.body;  
+
     const producto = productos.find(p => p.id === id);
     if (!producto) {
-        return res.status(404)
-            .json({ error: 'Producto no encontrado' });
+        return res.status(404).json({ error: 'Producto no encontrado' });
     }
-    else if(precio <= 0){
-         return res.status(400).json({
-            error: 'Precio no puede ser menos a 0'
-    });
-}else if(!precio === Number){
-         return res.status(400).json({
-            error: 'Precio tiene que ser numeros'
-    });
-}
-    const { nombre, precio } = req.body;
+
+    if (precio !== undefined) {
+        if (isNaN(Number(precio))) {
+            return res.status(400).json({ error: 'Precio tiene que ser un número' });
+        }
+        if (Number(precio) <= 0) {
+            return res.status(400).json({ error: 'Precio no puede ser menor o igual a 0' });
+        }
+    }
+
     if (nombre !== undefined) producto.nombre = nombre;
     if (precio !== undefined) producto.precio = Number(precio);
-    if(categoria !== undefined) producto.categoria = categoria;
+    if (categoria !== undefined) producto.categoria = categoria;
+
     res.json(producto);
 });
 
