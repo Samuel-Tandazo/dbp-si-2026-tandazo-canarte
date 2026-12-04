@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Catálogo de productos</title>
+<link rel="stylesheet" href="estiloindex.css">
+</head>
+
+<body>
+    <h1>Catálogo de productos</h1>
+    <form id="formulario">
+        <input id="nombre" placeholder="Nombre" required>
+        <input id="precio" type="number" placeholder="Precio" required>
+        <input id="categoria" placeholder="categoria" required>
+        <button type="submit">Agregar</button>
+    </form>
+    <form id="eliminar">
+         <input id="id" placeholder="id a elimnar">
+        <button type="submit"> eliminar </button>
+    </form>
+    <ul id="lista"></ul>
+    <script src="app.js"></script>
+</body>
+
+</html>
