@@ -1,6 +1,6 @@
 const lista = document.getElementById('lista');
 const formulario = document.getElementById('formulario');
-const eliminar= document.getElementById('eliminar');
+const eliminar = document.getElementById('eliminar');
 const inputId = document.getElementById('id');
 
 // GET: obtiene y muestra los productos
@@ -14,8 +14,15 @@ async function cargarProductos() {
         lista.appendChild(li);
     });
 }
+
+// DELETE: envía el ID a eliminar a la API
 eliminar.addEventListener('submit', async (e) => {
-    e.preventDefault(); 
+    e.preventDefault();
+    const idProducto = inputId.value.trim();
+    if (!idProducto) {
+        alert('Ingresa un ID válido');
+        return;
+    }
     await eliminarProducto(idProducto);
     inputId.value = '';
 });
@@ -27,11 +34,10 @@ async function eliminarProducto(id) {
     if (respuesta.ok) {
         cargarProductos();
     } else {
-        alert('Error al eliminar el producto');
+        const errorData = await respuesta.json();
+        alert(errorData.error || 'Error al eliminar el producto');
     }
 }
-
-
 
 // POST: envía el formulario a la API
 formulario.addEventListener('submit', async (e) => {
