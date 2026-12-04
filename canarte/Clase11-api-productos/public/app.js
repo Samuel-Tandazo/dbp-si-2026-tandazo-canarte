@@ -2,6 +2,8 @@ const lista = document.getElementById('lista');
 const formulario = document.getElementById('formulario');
 const eliminar= document.getElementById('eliminar');
 const inputId = document.getElementById('id');
+const buscar = document.getElementById('buscar');
+const inputIdBuscar = document.getElementById('idbuscar');
 
 // GET: obtiene y muestra los productos
 async function cargarProductos() {
@@ -13,6 +15,25 @@ async function cargarProductos() {
         li.textContent = `${p.id} - ${p.nombre}: $${p.precio} - ${p.categoria}`;
         lista.appendChild(li);
     });
+}
+
+buscar.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const idProducto = inputIdBuscar.value;
+    await buscarProducto(idProducto);
+    inputIdBuscar.value = '';
+})
+
+async function buscarProducto(id){
+    const respuesta = await fetch(`/productos/${id}`, {
+        method: 'GET'
+    });
+    if (respuesta.ok) {
+        const producto = await respuesta.json();
+        alert(`Producto encontrado: ${producto.id} - ${producto.nombre}: $${producto.precio} - ${producto.categoria}`);
+    } else {
+        alert('Producto no encontrado o inexistente');
+    }
 }
 
 eliminar.addEventListener('submit', async (e) => {
