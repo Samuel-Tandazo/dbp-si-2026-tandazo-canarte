@@ -1,99 +1,295 @@
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap');
+
+:root {
+    --fondo: #cdbdff;
+    --tinta: #15122b;
+    --papel: #ffffff;
+    --campo: #f4f5ff;
+    --texto-suave: #5a5879;
+    --amarillo: #ffd93d;
+    --rosa: #ff7ab8;
+    --menta: #4be3b0;
+    --sombra: 6px 6px 0 var(--tinta);
+    --sombra-chica: 4px 4px 0 var(--tinta);
+    --borde: 3px solid var(--tinta);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    background-color: var(--fondo);
 }
 
 body {
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  background-color: #f4f6f9;
-  color: #1f2937;
-  max-width: 720px;
-  margin: 40px auto;
-  padding: 0 16px;
-  line-height: 1.5;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.75rem;
+    align-content: start;
+    max-width: 980px;
+    min-height: 100vh;
+    margin: 0 auto;
+    padding: 3rem 1.25rem 5rem;
+    font-family: 'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif;
+    font-size: 1.05rem;
+    line-height: 1.5;
+    color: var(--tinta);
+    background-image: radial-gradient(rgba(21, 18, 43, 0.16) 1.5px, transparent 1.5px);
+    background-size: 26px 26px;
 }
+
+/* ---------- Título ---------- */
 
 h1 {
-  font-size: 1.75rem;
-  margin-bottom: 24px;
-  color: #111827;
+    grid-column: 1 / -1;
+    margin: 0 0 0.5rem;
+    font-size: clamp(2.6rem, 8vw, 5.5rem);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+    color: var(--tinta);
+    text-shadow: 5px 5px 0 var(--papel);
+    transform: rotate(-1.5deg);
+    transform-origin: left center;
 }
 
-/* Formularios */
+/* ---------- Formularios ---------- */
+
 form {
-  background: #ffffff;
-  padding: 16px;
-  border-radius: 10px;
-  border: 1px solid #e5e7eb;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-bottom: 16px;
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    padding: 2.6rem 1.25rem 1.25rem;
+    background: var(--papel);
+    border: var(--borde);
+    border-radius: 18px;
+    box-shadow: var(--sombra);
 }
+
+form::before {
+    position: absolute;
+    top: -3px;
+    left: 18px;
+    padding: 0.2rem 0.9rem;
+    font-size: 0.9rem;
+    font-weight: 800;
+    border: var(--borde);
+    border-top: 0;
+    border-radius: 0 0 10px 10px;
+}
+
+#formulario {
+    grid-column: 1 / -1;
+}
+
+#formulario::before {
+    content: 'Agregar producto';
+    background: var(--amarillo);
+}
+
+#eliminar::before {
+    content: 'Eliminar por id';
+    background: var(--rosa);
+}
+
+#buscar::before {
+    content: 'Buscar por id';
+    background: var(--menta);
+}
+
+/* ---------- Campos ---------- */
 
 input {
-  flex: 1 1 160px;
-  padding: 10px 12px;
-  font-size: 0.95rem;
-  border: 1px solid #d1d5db;
-  border-radius: 8px;
-  outline: none;
-  transition: border-color 0.2s, box-shadow 0.2s;
+    flex: 1 1 150px;
+    min-width: 0;
+    padding: 0.8rem 1rem;
+    font: inherit;
+    color: var(--tinta);
+    background: var(--campo);
+    border: var(--borde);
+    border-radius: 12px;
+    transition: box-shadow 0.15s ease, transform 0.15s ease, background-color 0.15s ease;
+}
+
+input::placeholder {
+    color: var(--texto-suave);
+    opacity: 1;
 }
 
 input:focus {
-  border-color: #2563eb;
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    background: var(--papel);
+    box-shadow: var(--sombra-chica);
+    transform: translate(-2px, -2px);
 }
 
+/* ---------- Botones ---------- */
+
 button {
-  padding: 10px 18px;
-  font-size: 0.95rem;
-  font-weight: 600;
-  color: #ffffff;
-  background-color: #2563eb;
-  border: none;
-  border-radius: 8px;
-  cursor: pointer;
-  transition: background-color 0.2s, transform 0.05s;
+    flex: 0 0 auto;
+    padding: 0.8rem 1.5rem;
+    font: inherit;
+    font-weight: 800;
+    color: var(--tinta);
+    background: var(--amarillo);
+    border: var(--borde);
+    border-radius: 12px;
+    box-shadow: var(--sombra-chica);
+    cursor: pointer;
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
 }
 
 button:hover {
-  background-color: #1d4ed8;
+    transform: translate(-2px, -2px);
+    box-shadow: var(--sombra);
 }
 
 button:active {
-  transform: scale(0.98);
+    transform: translate(4px, 4px);
+    box-shadow: none;
 }
 
-/* Botón del formulario eliminar */
 #eliminar button {
-  background-color: #dc2626;
+    background: var(--rosa);
 }
 
-#eliminar button:hover {
-  background-color: #b91c1c;
+#buscar button {
+    background: var(--menta);
 }
 
-/* Lista de productos */
+/* Foco visible con contraste suficiente (WCAG 2.2) */
+:focus-visible {
+    outline: 4px solid var(--tinta);
+    outline-offset: 3px;
+}
+
+/* ---------- Lista de productos ---------- */
+
 #lista {
-  list-style: none;
-  margin-top: 24px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin: 1rem 0 0;
+    padding: 0;
+    list-style: none;
 }
 
 #lista li {
-  background: #ffffff;
-  padding: 14px 16px;
-  border-radius: 10px;
-  border: 1px solid #e5e7eb;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 1.4rem 1.2rem 1.2rem 2.6rem;
+    font-weight: 600;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+    background: var(--papel);
+    border: var(--borde);
+    border-radius: 14px;
+    box-shadow: var(--sombra);
+    transition: transform 0.18s ease;
+}
+
+#lista li:nth-child(odd) {
+    transform: rotate(-1deg);
+}
+
+#lista li:nth-child(even) {
+    transform: rotate(1deg);
+}
+
+#lista li:hover {
+    transform: rotate(0deg) translateY(-4px);
+}
+
+/* Agujero de etiqueta de precio */
+#lista li::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0.9rem;
+    width: 14px;
+    height: 14px;
+    margin-top: -7px;
+    background: var(--fondo);
+    border: var(--borde);
+    border-radius: 50%;
+}
+
+#lista li button {
+    padding: 0.4rem 0.9rem;
+    font-size: 0.9rem;
+    box-shadow: 3px 3px 0 var(--tinta);
+}
+
+#lista:empty::before {
+    content: 'Aún no hay productos. Agrega el primero con el formulario de arriba.';
+    grid-column: 1 / -1;
+    padding: 1.5rem;
+    font-weight: 600;
+    text-align: center;
+    color: var(--tinta);
+    border: 3px dashed var(--tinta);
+    border-radius: 14px;
+}
+
+/* ---------- Entrada de página ---------- */
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        translate: 0 28px;
+    }
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+}
+
+h1,
+form {
+    animation: aparecer 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.2) backwards;
+}
+
+#formulario {
+    animation-delay: 0.1s;
+}
+
+#eliminar {
+    animation-delay: 0.2s;
+}
+
+#buscar {
+    animation-delay: 0.3s;
+}
+
+/* ---------- Móvil ---------- */
+
+@media (max-width: 720px) {
+    body {
+        grid-template-columns: 1fr;
+        padding-top: 2rem;
+    }
+
+    h1 {
+        text-shadow: 3px 3px 0 var(--papel);
+    }
+
+    button {
+        flex: 1 1 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
 }
