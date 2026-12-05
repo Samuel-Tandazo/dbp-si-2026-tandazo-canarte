@@ -1,99 +1,148 @@
+/* Estilos generales - Paleta Azul y Blanco */
 * {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
 }
 
 body {
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  background-color: #e0f2fe;
-  color: #1f2937;
-  max-width: 720px;
-  margin: 40px auto;
-  padding: 0 16px;
-  line-height: 1.5;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #f0f7ff 0%, #dbeafe 100%);
+    color: #1e3a8a;
+    min-height: 100vh;
+    padding: 30px 20px;
 }
 
+/* Encabezado principal */
 h1 {
-  font-size: 1.75rem;
-  margin-bottom: 24px;
-  color: #0369a1;
+    text-align: center;
+    color: #1d4ed8;
+    font-size: 2.1rem;
+    margin-bottom: 25px;
+    text-shadow: 0 2px 4px rgba(29, 78, 216, 0.1);
 }
 
-/* Formularios */
-form {
-  background: #ffffff;
-  padding: 16px;
-  border-radius: 10px;
-  border: 1px solid #e5e7eb;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-bottom: 16px;
+h2 {
+    color: #1e40af;
+    font-size: 1.35rem;
+    margin-bottom: 15px;
+    border-bottom: 2px solid #bfdbfe;
+    padding-bottom: 8px;
 }
 
-input {
-  flex: 1 1 160px;
-  padding: 10px 12px;
-  font-size: 0.95rem;
-  border: 1px solid #d1d5db;
-  border-radius: 8px;
-  outline: none;
-  transition: border-color 0.2s, box-shadow 0.2s;
+/* Contenedores / Tarjetas blancas */
+form, .contenedor, #lista-productos, ul, table {
+    background-color: #ffffff;
+    max-width: 750px;
+    margin: 0 auto 25px auto;
+    padding: 25px;
+    border-radius: 14px;
+    box-shadow: 0 10px 25px rgba(30, 58, 138, 0.08);
+    border: 1px solid #e0f2fe;
 }
 
-input:focus {
-  border-color: #2563eb;
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+/* Campos de texto y selectores */
+input[type="text"],
+input[type="number"],
+select {
+    width: 100%;
+    padding: 12px 15px;
+    margin: 8px 0 16px 0;
+    border: 1.5px solid #bfdbfe;
+    border-radius: 8px;
+    background-color: #f8fafc;
+    color: #1e293b;
+    font-size: 1rem;
+    transition: all 0.25s ease;
 }
 
+input:focus,
+select:focus {
+    outline: none;
+    border-color: #2563eb;
+    background-color: #ffffff;
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15);
+}
+
+/* Botones principales en azul */
 button {
-  padding: 10px 18px;
-  font-size: 0.95rem;
-  font-weight: 600;
-  color: #ffffff;
-  background-color: #2563eb;
-  border: none;
-  border-radius: 8px;
-  cursor: pointer;
-  transition: background-color 0.2s, transform 0.05s;
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+    color: #ffffff;
+    border: none;
+    padding: 11px 20px;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease;
+    box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25);
+    margin-right: 6px;
 }
 
 button:hover {
-  background-color: #1d4ed8;
+    background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(29, 78, 216, 0.35);
 }
 
 button:active {
-  transform: scale(0.98);
+    transform: translateY(0);
 }
 
-/* Botón del formulario eliminar */
-#eliminar button {
-  background-color: #dc2626;
+/* Botón eliminar con contraste limpio */
+button.eliminar, button[onclick*="eliminar"] {
+    background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+    box-shadow: 0 4px 10px rgba(220, 38, 38, 0.2);
 }
 
-#eliminar button:hover {
-  background-color: #b91c1c;
+button.eliminar:hover, button[onclick*="eliminar"]:hover {
+    background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
 }
 
-/* Lista de productos */
-#lista {
-  list-style: none;
-  margin-top: 24px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
+/* Lista de productos (si usas <ul> y <li>) */
+ul {
+    list-style: none;
 }
 
-#lista li {
-  background: #ffffff;
-  padding: 14px 16px;
-  border-radius: 10px;
-  border: 1px solid #e5e7eb;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
+li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 16px;
+    border-bottom: 1px solid #eff6ff;
+    transition: background-color 0.2s ease;
+    border-radius: 8px;
+}
+
+li:hover {
+    background-color: #f0f9ff;
+}
+
+li:last-child {
+    border-bottom: none;
+}
+
+/* Tabla de productos (si usas <table>) */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    overflow: hidden;
+}
+
+th {
+    background-color: #1d4ed8;
+    color: #ffffff;
+    text-align: left;
+    padding: 14px;
+    font-weight: 600;
+}
+
+td {
+    padding: 12px 14px;
+    border-bottom: 1px solid #e0f2fe;
+    color: #334155;
+}
+
+tr:hover td {
+    background-color: #f0f9ff;
 }
