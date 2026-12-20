@@ -2,9 +2,12 @@ const UTM = [-1.0447, -80.4559]; // Campus UTM (aprox.)
 const info = document.getElementById('info');
 const estado = document.getElementById('estado');
 const boton = document.getElementById('ubicar');
+const botonGuardar = document.getElementById('guardar');
+let ultimaUbicacion = null;
 
 // 1. Mapa centrado en la UTM
 const mapa = L.map('mapa').setView(UTM, 15);
+const grupoLugares = L.layerGroup().addTo(mapa);
 const capa = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
 L.tileLayer(capa, {
   maxZoom: 19,
@@ -27,7 +30,7 @@ boton.addEventListener('click', () => {
     maximumAge: 0
   };
 
-  navigator.geolocation.getCurrentPosition(
+  navigator.geolocation.watchPosition(
     mostrarPosicion,
     mostrarError,
     opciones
@@ -37,6 +40,8 @@ boton.addEventListener('click', () => {
 function mostrarPosicion(pos) {
   const { latitude, longitude, accuracy } = pos.coords;
   const yo = [latitude, longitude];
+  ultimaUbicacion = { lat: latitude, lng: longitude };
+  botonGuardar.disabled = false;
 
   L.marker(yo).addTo(mapa)
     .bindPopup('Usted está aquí').openPopup();
@@ -67,3 +72,47 @@ function actualizarConexion() {
 window.addEventListener('online', actualizarConexion);
 window.addEventListener('offline', actualizarConexion);
 actualizarConexion();
+// 4. Guardar lugar
+botonGuardar.addEventListener('click', async () => {
+  if (!ultimaUbicacion) {
+    info.textContent = 'Activa tu ubicación antes de intentar guardar.';
+    return;
+  }
+
+  try {
+    const res = await fetch('/lugares', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify(ultimaUbicacion)
+    });
+
+    const lugar = await res.json();
+    info.textContent = `Coordenada registrada con el ID #${lugar.id}.`;
+    cargarLugares();
+  } catch (err) {
+    info.textContent = 'Falló la conexión con el servidor al guardar.';
+    console.error(err);
+  }
+});
+// 5. Cargar lugares guardados
+async function cargarLugares() {
+  try {
+    const res = await fetch('/lugares');
+    const lugares = await res.json();
+
+    grupoLugares.clearLayers();
+
+    lugares.forEach((lugar) => {
+      const punto = [lugar.lat, lugar.lng];
+      L.marker(punto)
+        .bindPopup(`Punto guardado #${lugar.id}`)
+        .addTo(grupoLugares);
+    });
+  } catch (err) {
+    console.error('No se pudieron recuperar los puntos:', err);
+  }
+}
+
+cargarLugares();
